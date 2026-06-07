@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regiones y Direcciones Factibles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <h1>Regiones y <span>Direcciones Factibles</span></h1>
+    </header>
+
+    <main class="main-layout">
+        <section class="canvas-wrapper" id="canvas-container">
+            <canvas id="plCanvas"></canvas>
+        </section>
+
+        <aside class="sidebar">
+            <section>
+                <h2>Escenario</h2>
+                <div class="btn-group">
+                    <button class="active" data-mode="lineal">PL Lineal</button>
+                    <button data-mode="circle">No Lineal</button>
+                    <button data-mode="custom">Personalizado</button>
+                </div>
+
+                <div id="panel-custom" style="display: none; margin-top: 15px;">
+                    <div id="editor-formulas" class="custom-editor"></div>
+                    <button class="btn-add" id="btn-add-rule">+ Añadir Restricción</button>
+                    <div id="msg-error" class="msg-error">Error: Revisa la sintaxis de tus fórmulas.</div>
+                    <button class="action" id="btn-apply" style="width: 100%; margin-top: 8px;">Aplicar</button>
+                </div>
+            </section>
+
+            <section>
+                <h2>Vector y Punto</h2>
+                <div class="slider-group">
+                    <label>Eje X <span id="valX" class="val">1.0</span></label>
+                    <input type="range" id="slideX" min="-2" max="6" step="0.1" value="1.0">
+                </div>
+                <div class="slider-group">
+                    <label>Eje Y <span id="valY" class="val">1.0</span></label>
+                    <input type="range" id="slideY" min="-2" max="6" step="0.1" value="1.0">
+                </div>
+                <div class="slider-group">
+                    <label>Dirección <span id="valAngle" class="val">45°</span></label>
+                    <input type="range" id="slideAngle" min="-180" max="180" step="1" value="45">
+                </div>
+            </section>
+
+            <section>
+                <h2>Herramientas</h2>
+                <div class="btn-group">
+                    <button class="action" id="btn-sweep">⟳ Barrer Dirs.</button>
+                    <button class="action" id="btn-random">⚄ Aleatorio</button>
+                </div>
+            </section>
+
+            <section class="status-panel">
+                <div class="status-item">
+                    <span>Punto Factible:</span>
+                    <span id="st-point" class="badge ok">SÍ</span>
+                </div>
+                <div class="status-item">
+                    <span>Dirección Válida:</span>
+                    <span id="st-dir" class="badge ok">SÍ</span>
+                </div>
+                <div class="status-item">
+                    <span>Restricciones Activas:</span>
+                    <span id="st-active" class="badge warn">Ninguna</span>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

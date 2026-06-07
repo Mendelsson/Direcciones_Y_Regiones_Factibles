@@ -1,0 +1,148 @@
+        :root {
+            --bg-base: #1e1e2e;
+            --bg-surface: #282a36;
+            --text-primary: #f8f8f2;
+            --text-secondary: #6272a4;
+            --brand-primary: #8be9fd;
+            --brand-success: #50fa7b;
+            --brand-danger: #ff5555;
+            --brand-warning: #ffb86c;
+            --brand-accent: #bd93f9;
+            --border-color: #44475a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Encabezado --- */
+        .topbar {
+            padding: 12px 20px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .topbar h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .topbar h1 span {
+            color: var(--brand-primary);
+        }
+
+        /* --- Layout Principal Responsivo --- */
+        .main-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .canvas-wrapper {
+            flex: 1;
+            position: relative;
+            background-color: var(--bg-base);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            cursor: crosshair;
+            width: 100%;
+            height: 100%;
+            max-height: 800px;
+        }
+
+        /* --- Panel Lateral --- */
+        .sidebar {
+            width: 360px;
+            background-color: var(--bg-surface);
+            border-left: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        h2 { font-size: 14px; color: var(--brand-accent); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Controles y Botones */
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        
+        button {
+            background: var(--border-color);
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            flex: 1;
+            transition: all 0.2s ease;
+        }
+        button:hover { background: #52556b; }
+        button.active { background: var(--brand-accent); color: #111; }
+        button.action { background: var(--brand-primary); color: #111; }
+        button.action:hover { filter: brightness(1.1); }
+
+        /* Deslizadores */
+        .slider-group { display: flex; flex-direction: column; gap: 6px; }
+        .slider-group label { font-size: 13px; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; }
+        .slider-group .val { color: var(--brand-primary); font-family: monospace; font-size: 14px; }
+        input[type="range"] { width: 100%; accent-color: var(--brand-primary); cursor: pointer; }
+
+        /* Editor de Fórmulas */
+        .custom-editor { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .formula-row { display: flex; gap: 6px; }
+        .formula-row input {
+            flex: 1; background: var(--bg-base); border: 1px solid var(--border-color);
+            border-radius: 4px; padding: 6px 10px; color: var(--brand-success);
+            font-family: monospace; font-size: 13px; outline: none;
+        }
+        .formula-row input:focus { border-color: var(--brand-accent); }
+        .formula-row select {
+            background: var(--bg-base); border: 1px solid var(--border-color);
+            border-radius: 4px; padding: 6px; color: var(--text-primary); outline: none; cursor: pointer;
+        }
+        .btn-delete { flex: none; background: rgba(255,85,85,0.15); color: var(--brand-danger); width: 32px; font-size: 16px; }
+        .btn-delete:hover { background: var(--brand-danger); color: #111; }
+        .btn-add { background: transparent; border: 1px dashed var(--border-color); color: var(--text-secondary); }
+        .btn-add:hover { border-color: var(--brand-success); color: var(--brand-success); background: transparent; }
+
+        /* Evaluador Visual */
+        .status-panel { background: rgba(0,0,0,0.25); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .status-item { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; font-size: 13px; }
+        .status-item:last-child { margin-bottom: 0; padding-top: 10px; border-top: 1px solid var(--border-color); }
+        .badge { padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 12px; text-align: right; max-width: 60%; word-wrap: break-word; }
+        .badge.ok { background: rgba(80,250,123,0.15); color: var(--brand-success); }
+        .badge.err { background: rgba(255,85,85,0.15); color: var(--brand-danger); }
+        .badge.warn { background: rgba(255,184,108,0.15); color: var(--brand-warning); }
+
+        .msg-error { color: var(--brand-danger); font-size: 12px; margin-top: 5px; display: none; }
+
+        /* --- Media Queries (Responsividad) --- */
+        @media (max-width: 850px) {
+            body { overflow: auto; }
+            .main-layout { flex-direction: column; overflow: visible; }
+            .canvas-wrapper { height: 50vh; min-height: 350px; flex: none; padding: 10px; }
+            .sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border-color); overflow: visible; }
+        }
